@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Flower For You 🌷</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #462044, #160d29 75%);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+h1 {
+  color: #ffd5ed;
+  text-shadow: 0 0 18px #ff73bd;
+}
+
+.flower {
+  position: relative;
+  width: 180px;
+  height: 230px;
+  margin: 20px;
+  animation: sway 4s ease-in-out infinite;
+}
+
+.stem {
+  position: absolute;
+  width: 6px;
+  height: 145px;
+  background: linear-gradient(#91db8c, #287b55);
+  left: 87px;
+  top: 80px;
+  border-radius: 10px;
+}
+
+.leaf {
+  position: absolute;
+  width: 55px;
+  height: 25px;
+  background: #64bb78;
+  top: 155px;
+  left: 90px;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(-25deg);
+}
+
+.petal {
+  position: absolute;
+  width: 58px;
+  height: 85px;
+  left: 61px;
+  top: 8px;
+  transform-origin: 50% 100%;
+  border-radius: 50% 50% 35% 35%;
+  background: linear-gradient(#fff0fa, #ff80c6 70%, #e83d9b);
+  box-shadow: 0 0 22px #ff8acb;
+  animation: bloom 2s ease-out backwards;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(60deg); }
+.petal:nth-child(3) { transform: rotate(120deg); }
+.petal:nth-child(4) { transform: rotate(180deg); }
+.petal:nth-child(5) { transform: rotate(240deg); }
+.petal:nth-child(6) { transform: rotate(300deg); }
+
+.center {
+  position: absolute;
+  top: 65px;
+  left: 78px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8a6, #ffc83e);
+  box-shadow: 0 0 20px #ffe27b;
+}
+
+@keyframes bloom {
+  from { opacity: 0; scale: .1; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes sway {
+  0%,100% { rotate: -4deg; }
+  50% { rotate: 4deg; }
+}
+
+p {
+  max-width: 300px;
+  line-height: 1.8;
+  color: #ffe2f2;
+  padding: 0 15px;
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 25px;
+  background: #ff83bd;
+  color: #40132f;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#message {
+  display: none;
+  color: #ffd3ed;
+  padding: 15px;
+}
+</style>
+</head>
+
+<body>
+<h1>A Little Flower For You 🌸</h1>
+
+<div class="flower">
+  <div class="stem"></div>
+  <div class="leaf"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="center"></div>
+</div>
+
+<p>
+  Just like this flower, you make my world
+  a little more beautiful every day. 💗
+</p>
+
+<button onclick="showMessage()">Open your surprise 💌</button>
+
+<div id="message">
+  You deserve all the beautiful things in this world.
+  This little flower is just for you. 🌷
+</div>
+
+<script>
+function showMessage() {
+  document.getElementById("message").style.display = "block";
+}
+</script>
+</body>
+</html>
