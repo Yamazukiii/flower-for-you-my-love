@@ -31,7 +31,6 @@ body {
 .intro {
   color: #ffc1df;
   font-size: clamp(20px, 4vw, 28px);
-  margin: 15px 0;
 }
 
 .subtitle {
@@ -40,18 +39,24 @@ body {
   margin-bottom: 30px;
 }
 
-#surpriseButton {
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#surpriseButton,
+.music-control {
   background: #493447;
   color: white;
   border: 1px solid #d88ab7;
-  border-radius: 9px;
-  padding: 14px 22px;
+  border-radius: 20px;
+  padding: 13px 22px;
   font-size: 15px;
-  cursor: pointer;
   transition: .3s;
 }
 
-#surpriseButton:hover {
+#surpriseButton:hover,
+.music-control:hover {
   background: #754b68;
   transform: scale(1.04);
 }
@@ -79,15 +84,13 @@ body {
 .bouquet-title {
   color: #ffafd4;
   font-size: clamp(22px, 5vw, 30px);
-  margin: 55px 0 15px;
+  margin: 45px 0 15px;
 }
 
 .bouquet-subtitle {
   color: #e8bdd2;
   font-size: 15px;
 }
-
-/* BOUQUET */
 
 .bouquet {
   position: relative;
@@ -107,7 +110,6 @@ body {
 .flower {
   position: absolute;
   font-size: clamp(38px, 10vw, 65px);
-  transform-origin: center bottom;
   animation: floatFlower 3s ease-in-out infinite;
   filter: drop-shadow(0 5px 8px #0006);
 }
@@ -121,6 +123,7 @@ body {
 .f7 { left: 51%; top: 115px; animation-delay: .4s; }
 .f8 { left: 17%; top: 155px; animation-delay: .9s; }
 .f9 { left: 68%; top: 155px; animation-delay: .6s; }
+.f10 { left: 42%; top: 65px; animation-delay: .3s; }
 
 @keyframes floatFlower {
   0%, 100% {
@@ -131,7 +134,14 @@ body {
   }
 }
 
-/* WRAPPER */
+.leaves {
+  position: absolute;
+  top: 155px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 55px;
+  z-index: 1;
+}
 
 .wrapper {
   position: absolute;
@@ -141,25 +151,10 @@ body {
   bottom: 0;
   transform: translateX(-50%);
   background: linear-gradient(
-    135deg,
-    #ffb5d7,
-    #e76fae,
-    #b84f89
+    135deg, #ffb5d7, #e76fae, #b84f89
   );
   clip-path: polygon(0 0, 100% 0, 65% 100%, 35% 100%);
   z-index: 2;
-  filter: drop-shadow(0 5px 8px #0005);
-}
-
-.wrapper::after {
-  content: "";
-  position: absolute;
-  top: 12px;
-  left: 10%;
-  width: 80%;
-  height: 2px;
-  background: #ffe1ed;
-  opacity: .7;
 }
 
 .ribbon {
@@ -170,8 +165,6 @@ body {
   transform: translateX(-50%);
   font-size: 42px;
 }
-
-/* MESSAGE */
 
 .message-card {
   max-width: 750px;
@@ -212,8 +205,6 @@ body {
   50% { transform: scale(1.08); }
 }
 
-/* FLOATING PETALS */
-
 .petal {
   position: fixed;
   top: -30px;
@@ -228,6 +219,11 @@ body {
     transform: translateY(110vh) rotate(500deg);
     opacity: 0;
   }
+}
+
+.music-control {
+  display: none;
+  margin: 20px auto;
 }
 
 .footer {
@@ -277,6 +273,14 @@ body {
     OPEN YOUR SURPRISE 💌
   </button>
 
+  <audio id="bgMusic" loop preload="none">
+    <source src="line-without-a-hook.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-control" id="musicButton" onclick="toggleMusic()">
+    🔊 Pause Music
+  </button>
+
   <div id="surprise">
 
     <h2 class="bouquet-title">
@@ -299,8 +303,10 @@ body {
         <span class="flower f7">🌷</span>
         <span class="flower f8">🌸</span>
         <span class="flower f9">🌼</span>
+        <span class="flower f10">💮</span>
       </div>
 
+      <div class="leaves">🌿</div>
       <div class="wrapper"></div>
       <div class="ribbon">🎀</div>
 
@@ -355,12 +361,25 @@ body {
 </div>
 
 <script>
+let petalsStarted = false;
+
 function openSurprise() {
   const surprise = document.getElementById("surprise");
   const button = document.getElementById("surpriseButton");
+  const music = document.getElementById("bgMusic");
+  const musicButton = document.getElementById("musicButton");
 
   surprise.classList.add("show");
   button.style.display = "none";
+  musicButton.style.display = "inline-block";
+
+  music.volume = 0.35;
+
+  music.play().then(() => {
+    musicButton.textContent = "🔊 Pause Music";
+  }).catch(() => {
+    musicButton.textContent = "▶ Play Music";
+  });
 
   surprise.scrollIntoView({
     behavior: "smooth",
@@ -370,7 +389,21 @@ function openSurprise() {
   startPetals();
 }
 
-let petalsStarted = false;
+function toggleMusic() {
+  const music = document.getElementById("bgMusic");
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+    music.play().then(() => {
+      button.textContent = "🔊 Pause Music";
+    }).catch(() => {
+      button.textContent = "▶ Play Music";
+    });
+  } else {
+    music.pause();
+    button.textContent = "▶ Play Music";
+  }
+}
 
 function startPetals() {
   if (petalsStarted) return;
