@@ -3,229 +3,259 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101010">
-<title>A Garden For You 🌸</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Bouquet For You 💗</title>
 
 <style>
-* { box-sizing: border-box; }
-
-html, body {
-  margin: 0;
-  min-height: 100%;
-  width: 100%;
+* {
+  box-sizing: border-box;
 }
 
 body {
+  margin: 0;
   min-height: 100vh;
-  min-height: 100dvh;
-  padding: 12px;
-  background: #101010;
-  color: #ddd;
-  font-family: Arial, sans-serif;
-  display: grid;
-  place-items: center;
-}
-
-.studio {
-  width: 100%;
-  max-width: 950px;
-  background: #202020;
-  border: 1px solid #393939;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 10px 40px #000;
-}
-
-.topbar {
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 14px;
-  font: 10px monospace;
-  color: #aaa;
-}
-
-.running { color: #aaff80; }
-
-.workspace {
-  display: grid;
-  grid-template-columns: 110px minmax(0,1fr) 110px;
-  min-height: 540px;
-}
-
-.panel {
-  background: #292929;
-  padding: 17px 10px;
-  font-family: monospace;
-  font-size: 10px;
-}
-
-.panel label {
-  display: block;
-  color: #777;
-  margin-bottom: 6px;
-  letter-spacing: 1px;
-}
-
-.panel strong {
-  display: block;
-  color: #eee;
-  font-size: 12px;
-  font-weight: normal;
-  margin-bottom: 23px;
-}
-
-.viewport {
-  position: relative;
-  min-width: 0;
-  min-height: 540px;
-  background: #000;
-  overflow: hidden;
-}
-
-#scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-#scene canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-}
-
-.caption {
-  position: absolute;
-  top: 17px;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  pointer-events: none;
-  font: 10px monospace;
-  letter-spacing: 3px;
-}
-
-.caption small {
-  display: block;
-  color: #888;
-  margin-top: 8px;
-  font-size: 8px;
-}
-
-.controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  align-items: center;
-  gap: 15px;
-  padding: 16px;
-  background: #242424;
-  font: 11px monospace;
-}
-
-.control label {
-  display: block;
-  color: #aaa;
-}
-
-.control input {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-  accent-color: #d6a9d4;
-}
-
-button {
-  min-height: 42px;
-  padding: 9px 15px;
-  background: #38303e;
-  color: #f5d9f1;
-  border: 1px solid #8a6686;
-  border-radius: 5px;
-  cursor: pointer;
-  font-family: monospace;
-}
-
-.message {
-  text-align: center;
-  padding: 18px;
-  background: #191419;
-}
-
-.message p {
-  color: #f0cde5;
+  background: #17121a;
+  color: #ffe7f1;
   font-family: Georgia, serif;
-  font-size: 14px;
-  line-height: 1.7;
+  text-align: center;
+  overflow-x: hidden;
 }
 
-.message button {
-  margin-top: 8px;
+.container {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 35px 18px 60px;
+}
+
+.intro {
+  color: #ffc1df;
+  font-size: clamp(20px, 4vw, 28px);
+  margin: 15px 0;
+}
+
+.subtitle {
+  color: #eac7d9;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+#surpriseButton {
+  background: #493447;
+  color: white;
+  border: 1px solid #d88ab7;
+  border-radius: 9px;
+  padding: 14px 22px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#surpriseButton:hover {
+  background: #754b68;
+  transform: scale(1.04);
 }
 
 #surprise {
   display: none;
-  color: #ffd5ec;
-  line-height: 1.8;
-  font-family: Georgia, serif;
+  animation: appear 1.2s ease forwards;
 }
 
-.bottom {
-  padding: 12px;
-  text-align: center;
-  color: #777;
-  font: 10px monospace;
+#surprise.show {
+  display: block;
 }
 
-@media(max-width:600px) {
-  body { padding: 5px; }
-
-  .workspace {
-    grid-template-columns: 1fr;
-    min-height: auto;
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
-
-  .panel {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 7px;
-    padding: 11px 5px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-
-  .panel label { display: none; }
-
-  .panel strong {
-    margin: 0;
-    font-size: 9px;
-    text-align: center;
-  }
-
-  .viewport {
-    min-height: 470px;
-    height: 60vh;
-    height: 60dvh;
-  }
-
-  .controls {
-    grid-template-columns: 1fr;
-    gap: 17px;
-    padding: 16px;
-  }
-
-  .controls button { width: 100%; }
-
-  .topbar { font-size: 9px; }
-  .bottom { font-size: 8px; }
 }
 
-@media(min-width:601px) and (max-width:850px) {
-  .workspace {
-    grid-template-columns: 90px minmax(0,1fr) 90px;
+.bouquet-title {
+  color: #ffafd4;
+  font-size: clamp(22px, 5vw, 30px);
+  margin: 55px 0 15px;
+}
+
+.bouquet-subtitle {
+  color: #e8bdd2;
+  font-size: 15px;
+}
+
+/* BOUQUET */
+
+.bouquet {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 340px;
+  margin: 20px auto 10px;
+}
+
+.flowers {
+  position: absolute;
+  width: 100%;
+  height: 255px;
+  top: 0;
+}
+
+.flower {
+  position: absolute;
+  font-size: clamp(38px, 10vw, 65px);
+  transform-origin: center bottom;
+  animation: floatFlower 3s ease-in-out infinite;
+  filter: drop-shadow(0 5px 8px #0006);
+}
+
+.f1 { left: 39%; top: 0; animation-delay: .2s; }
+.f2 { left: 18%; top: 30px; animation-delay: .5s; }
+.f3 { left: 59%; top: 30px; animation-delay: .8s; }
+.f4 { left: 5%; top: 95px; animation-delay: .3s; }
+.f5 { left: 76%; top: 95px; animation-delay: .7s; }
+.f6 { left: 30%; top: 100px; animation-delay: 1s; }
+.f7 { left: 51%; top: 115px; animation-delay: .4s; }
+.f8 { left: 17%; top: 155px; animation-delay: .9s; }
+.f9 { left: 68%; top: 155px; animation-delay: .6s; }
+
+@keyframes floatFlower {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+/* WRAPPER */
+
+.wrapper {
+  position: absolute;
+  width: 205px;
+  height: 155px;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    135deg,
+    #ffb5d7,
+    #e76fae,
+    #b84f89
+  );
+  clip-path: polygon(0 0, 100% 0, 65% 100%, 35% 100%);
+  z-index: 2;
+  filter: drop-shadow(0 5px 8px #0005);
+}
+
+.wrapper::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: #ffe1ed;
+  opacity: .7;
+}
+
+.ribbon {
+  position: absolute;
+  z-index: 4;
+  bottom: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 42px;
+}
+
+/* MESSAGE */
+
+.message-card {
+  max-width: 750px;
+  margin: 35px auto;
+  padding: clamp(20px, 5vw, 35px);
+  border: 1px solid #a75c87;
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 182, 217, .10),
+    rgba(255, 255, 255, .025)
+  );
+  box-shadow: 0 10px 35px #0004;
+}
+
+.message {
+  color: #ffe8f2;
+  font-size: clamp(15px, 2.5vw, 19px);
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+.signature {
+  color: #ffc2df;
+}
+
+.love {
+  color: #ff80b9;
+  font-size: clamp(25px, 6vw, 36px);
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-top: 15px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* FLOATING PETALS */
+
+.petal {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  z-index: 5;
+  animation: fall linear forwards;
+  opacity: .8;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(500deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  color: #b99baa;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 25px 13px 45px;
+  }
+
+  .bouquet {
+    height: 300px;
+  }
+
+  .wrapper {
+    width: 175px;
+    height: 135px;
+  }
+
+  .ribbon {
+    bottom: 55px;
+  }
+
+  .message-card {
+    margin-top: 25px;
   }
 }
 </style>
@@ -233,651 +263,143 @@ button {
 
 <body>
 
-<div class="studio">
+<div class="container">
 
-  <div class="topbar">
-    <span>● ● ●</span>
-    <span>particle_garden — preview</span>
-    <span class="running">● RUNNING</span>
-  </div>
+  <h1 class="intro">
+    A little garden, made just for you. 🌸
+  </h1>
 
-  <div class="workspace">
+  <p class="subtitle">
+    I have a little surprise for you...
+  </p>
 
-    <div class="panel">
-      <label>FLOWERS</label>
-      <strong>7 BLOOMS</strong>
-      <label>STYLE</label>
-      <strong>BOTANICAL</strong>
-      <label>COLORS</label>
-      <strong>PASTEL</strong>
-      <label>RENDER</label>
-      <strong>PARTICLES</strong>
-      <label>DEPTH</label>
-      <strong>3D</strong>
-    </div>
+  <button id="surpriseButton" onclick="openSurprise()">
+    OPEN YOUR SURPRISE 💌
+  </button>
 
-    <div class="viewport">
-      <div id="scene"></div>
-      <div class="caption">
-        A GARDEN FOR YOU
-        <small>SEVEN LITTLE FLOWERS</small>
-      </div>
-    </div>
+  <div id="surprise">
 
-    <div class="panel">
-      <label>PARTICLES</label>
-      <strong id="count">LOADING</strong>
-      <label>ENGINE</label>
-      <strong>THREE.JS</strong>
-      <label>GROWTH</label>
-      <strong id="growthText">100%</strong>
-      <label>FLOWERS</label>
-      <strong>7</strong>
-      <label>MODE</label>
-      <strong>3D</strong>
-    </div>
+    <h2 class="bouquet-title">
+      A Bouquet Made Just For You 💐
+    </h2>
 
-  </div>
-
-  <div class="controls">
-
-    <div class="control">
-      <label>FLOWER GROWTH</label>
-      <input id="growth" type="range"
-        min="0" max="100" value="100">
-    </div>
-
-    <div class="control">
-      <label>ROTATION SPEED</label>
-      <input id="speed" type="range"
-        min="0" max="100" value="20">
-    </div>
-
-    <button id="reset">RESET GARDEN</button>
-
-  </div>
-
-  <div class="message">
-    <p>
-      A little garden, made just for you. 🌸
+    <p class="bouquet-subtitle">
+      Every flower carries a little piece of my affection.
     </p>
 
-    <button id="surpriseButton">
-      OPEN YOUR SURPRISE 💌
-    </button>
+    <div class="bouquet">
 
-    <div id="surprise">
-      <br><br>I don't know if words will ever be enough to describe how special you are to me, but I hope these little flowers can say what my heart sometimes struggles to express. 🌷<br><br>
+      <div class="flowers">
+        <span class="flower f1">🌹</span>
+        <span class="flower f2">🌸</span>
+        <span class="flower f3">🌷</span>
+        <span class="flower f4">🌼</span>
+        <span class="flower f5">🌹</span>
+        <span class="flower f6">🌺</span>
+        <span class="flower f7">🌷</span>
+        <span class="flower f8">🌸</span>
+        <span class="flower f9">🌼</span>
+      </div>
 
-If I could give you every flower in the world, I would. Not because they're as beautiful as you, but because you deserve all the beautiful things this world has to offer.<br>
+      <div class="wrapper"></div>
+      <div class="ribbon">🎀</div>
 
-You have this way of making ordinary days feel extraordinary, and even the smallest moments become memories worth keeping.<br>
-
-And if you ever wonder how much you mean to me, remember this little garden. Every flower was placed here with you in mind.<br>
-
-Out of all the flowers in the world, you're the one I'd choose every single time. 💗<br><br>
-
-With all my affection,  
-Someone who's really lucky to know you. 🌸
     </div>
+
+    <div class="message-card">
+
+      <div class="message">
+
+        I don't know if words will ever be enough to describe how special you are to me, but I hope these bouquet of flowers can say what my heart sometimes struggles to express. 🌷
+
+        <br><br>
+
+        If I could give you every flower in the world, I would. Not because they're as beautiful as you, but because you deserve all the beautiful things this world has to offer.
+
+        <br><br>
+
+        You have this way of making ordinary days feel extraordinary, and even the smallest moments become memories worth keeping.
+
+        <br><br>
+
+        And if you ever wonder how much you mean to me, remember this pretty bouquet of flowers. Every flower was placed here with you in mind.
+
+        <br><br>
+
+        Out of all the flowers in the world, you're the one I'd choose every single time. 💗
+
+        <br><br><br>
+
+        <span class="signature">
+          With all my affection,<br>
+          Someone who's really lucky to know you. 🌸
+          Please, be good to me. 😆
+        </span>
+
+        <br><br>
+
+        <div class="love">
+          I LOVE YOU, CHAYA JA! ❤️
+        </div>
+
+      </div>
+
+    </div>
+
   </div>
 
-  <div class="bottom">
-    PROCEDURAL BOTANICAL ART • MADE WITH LOVE
-  </div>
+  <p class="footer">
+    Made with love, just for you. 🌷
+  </p>
 
 </div>
 
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-  }
-}
-</script>
+<script>
+function openSurprise() {
+  const surprise = document.getElementById("surprise");
+  const button = document.getElementById("surpriseButton");
 
-<script type="module">
+  surprise.classList.add("show");
+  button.style.display = "none";
 
-import * as THREE from "three";
-
-// SCENE
-
-const container = document.getElementById("scene");
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x000000);
-
-const camera = new THREE.PerspectiveCamera(
-  45, 1, 0.1, 100
-);
-
-camera.position.set(0, 0, 11);
-
-const renderer = new THREE.WebGLRenderer({
-  antialias: true
-});
-
-renderer.setPixelRatio(
-  Math.min(window.devicePixelRatio || 1, 1.5)
-);
-
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-container.appendChild(renderer.domElement);
-
-// LIGHTING
-
-scene.add(
-  new THREE.AmbientLight(0xffffff, 1.5)
-);
-
-const light = new THREE.PointLight(
-  0xffffff, 30, 30
-);
-
-light.position.set(3, 4, 6);
-scene.add(light);
-
-// GARDEN GROUP
-
-const garden = new THREE.Group();
-scene.add(garden);
-
-const flowerGroups = [];
-
-let particleCount = 0;
-
-// RANDOM
-
-function random(min,max) {
-  return min + Math.random()*(max-min);
-}
-
-// FLOWER COLORS
-
-const flowerColors = [
-  0xfff2f0,
-  0xffc5d8,
-  0xe8d4ff,
-  0xffe7c2,
-  0xffffff,
-  0xf5b9db,
-  0xd9e8ff
-];
-
-// CREATE PARTICLE FLOWER
-
-function createFlower(x,y,size,color) {
-
-  const group = new THREE.Group();
-
-  group.position.set(x,y,0);
-  group.scale.setScalar(0.001);
-
-  garden.add(group);
-  flowerGroups.push(group);
-
-  const positions = [];
-  const colors = [];
-
-  const baseColor = new THREE.Color(color);
-
-  const layers = 8;
-  const petalsPerLayer = 24;
-  const particlesPerPetal = 45;
-
-  for(let layer=0;layer<layers;layer++) {
-
-    const layerRadius = 0.07 + layer*0.045;
-
-    for(let p=0;p<petalsPerLayer;p++) {
-
-      const angle =
-        p/petalsPerLayer*Math.PI*2 +
-        layer*0.27;
-
-      for(let i=0;i<particlesPerPetal;i++) {
-
-        const u = Math.random();
-        const v = random(-1,1);
-
-        const width = 0.12*Math.sin(u*Math.PI);
-        const r = layerRadius + u*0.75;
-
-        const side = v*width;
-
-        const ruffle =
-          Math.sin(u*24+angle*5)*0.045 +
-          Math.sin(u*42)*0.018;
-
-        const px =
-          Math.cos(angle)*r -
-          Math.sin(angle)*side;
-
-        const py =
-          Math.sin(angle)*r +
-          Math.cos(angle)*side;
-
-        const pz =
-          0.14*Math.sin(u*Math.PI) +
-          ruffle +
-          random(-0.025,0.025);
-
-        positions.push(px,py,pz);
-
-        const brightness = random(0.78,1.12);
-
-        colors.push(
-          Math.min(1,baseColor.r*brightness),
-          Math.min(1,baseColor.g*brightness),
-          Math.min(1,baseColor.b*brightness)
-        );
-
-      }
-    }
-  }
-
-  const geometry = new THREE.BufferGeometry();
-
-  geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(positions,3)
-  );
-
-  geometry.setAttribute(
-    "color",
-    new THREE.Float32BufferAttribute(colors,3)
-  );
-
-  const material = new THREE.PointsMaterial({
-    size: 0.024,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.95,
-    sizeAttenuation: true
+  surprise.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
   });
 
-  const flower = new THREE.Points(
-    geometry,material
-  );
-
-  flower.scale.setScalar(size);
-
-  group.add(flower);
-
-  // FLOWER CENTER
-
-  const centerGeometry = new THREE.SphereGeometry(
-    0.10,12,12
-  );
-
-  const centerMaterial = new THREE.MeshStandardMaterial({
-    color: 0xffe7a0,
-    emissive: 0x55401a,
-    roughness: 0.7
-  });
-
-  const center = new THREE.Mesh(
-    centerGeometry,centerMaterial
-  );
-
-  center.scale.setScalar(size);
-  group.add(center);
-
-  particleCount += positions.length/3;
-
-  document.getElementById("count").textContent =
-    particleCount.toLocaleString();
-
+  startPetals();
 }
 
-// CREATE STEM
+let petalsStarted = false;
 
-function createStem(x,topY) {
+function startPetals() {
+  if (petalsStarted) return;
+  petalsStarted = true;
 
-  const curve = new THREE.CatmullRomCurve3([
+  const symbols = ["🌸", "🌷", "💗", "✨", "🌺"];
 
-    new THREE.Vector3(0,-3.7,0),
+  setInterval(() => {
+    const petal = document.createElement("span");
 
-    new THREE.Vector3(
-      x*0.15,-2.5,0
-    ),
+    petal.className = "petal";
+    petal.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
 
-    new THREE.Vector3(
-      x*0.65,-1.2,0
-    ),
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize =
+      (14 + Math.random() * 17) + "px";
 
-    new THREE.Vector3(x,topY,0)
+    const duration = 5 + Math.random() * 5;
+    petal.style.animationDuration = duration + "s";
 
-  ]);
+    document.body.appendChild(petal);
 
-  const geometry = new THREE.TubeGeometry(
-    curve,60,0.025,8,false
-  );
+    setTimeout(() => {
+      petal.remove();
+    }, duration * 1000);
 
-  const material = new THREE.MeshStandardMaterial({
-    color: 0x58774f,
-    roughness: 0.8
-  });
-
-  garden.add(
-    new THREE.Mesh(geometry,material)
-  );
-
+  }, 450);
 }
-
-// CREATE LEAVES
-
-function createLeaf(x,y,angle,size) {
-
-  const shape = new THREE.Shape();
-
-  shape.moveTo(0,0);
-
-  shape.quadraticCurveTo(
-    size*0.5,size*0.7,
-    size,0.1
-  );
-
-  shape.quadraticCurveTo(
-    size*0.5,-size*0.15,
-    0,0
-  );
-
-  const geometry = new THREE.ShapeGeometry(
-    shape,16
-  );
-
-  const material = new THREE.MeshStandardMaterial({
-    color: 0x537b51,
-    side: THREE.DoubleSide,
-    roughness: 0.9
-  });
-
-  const leaf = new THREE.Mesh(
-    geometry,material
-  );
-
-  leaf.position.set(x,y,0.04);
-  leaf.rotation.z = angle;
-
-  garden.add(leaf);
-
-  // LEAF VEIN
-
-  const vein = new THREE.BufferGeometry();
-
-  vein.setFromPoints([
-    new THREE.Vector3(x,y,0.06),
-    new THREE.Vector3(
-      x+Math.cos(angle)*size,
-      y+Math.sin(angle)*size*0.15,
-      0.06
-    )
-  ]);
-
-  const veinLine = new THREE.Line(
-    vein,
-    new THREE.LineBasicMaterial({
-      color: 0xa2b995
-    })
-  );
-
-  garden.add(veinLine);
-
-}
-
-// BUILD THE BOUQUET
-
-const flowers = [
-
-  [-1.8,1.3,0.65],
-  [-1.2,2.0,0.80],
-  [-0.45,2.5,0.90],
-  [0.45,2.55,0.90],
-  [1.25,2.0,0.82],
-  [1.8,1.25,0.68],
-  [0,1.25,0.75]
-
-];
-
-flowers.forEach((f,i)=>{
-
-  const [x,y,size] = f;
-
-  createStem(x,y-0.2);
-
-  createFlower(
-    x,y,size,flowerColors[i]
-  );
-
-});
-
-// LEAVES
-
-createLeaf(-0.2,-2.7,2.7,0.95);
-createLeaf(0.2,-2.2,0.4,0.9);
-createLeaf(-0.1,-1.7,2.8,0.8);
-createLeaf(0.15,-1.1,0.5,0.8);
-createLeaf(-0.2,-0.6,2.7,0.7);
-createLeaf(0.3,-0.1,0.4,0.65);
-createLeaf(-0.7,-1.9,2.9,0.65);
-createLeaf(0.8,-1.8,0.3,0.7);
-
-// FLOATING PARTICLES
-
-const dustPositions = [];
-
-for(let i=0;i<300;i++) {
-
-  dustPositions.push(
-    random(-4,4),
-    random(-4,4),
-    random(-1,1)
-  );
-
-}
-
-const dustGeometry = new THREE.BufferGeometry();
-
-dustGeometry.setAttribute(
-  "position",
-  new THREE.Float32BufferAttribute(
-    dustPositions,3
-  )
-);
-
-const dust = new THREE.Points(
-  dustGeometry,
-  new THREE.PointsMaterial({
-    color: 0xe8d5e8,
-    size: 0.018,
-    transparent: true,
-    opacity: 0.5
-  })
-);
-
-scene.add(dust);
-
-// CONTROLS
-
-const growthSlider =
-  document.getElementById("growth");
-
-const speedSlider =
-  document.getElementById("speed");
-
-let targetGrowth = 1;
-let currentGrowth = 0;
-let rotationSpeed = 0.002;
-
-growthSlider.addEventListener("input",()=>{
-
-  targetGrowth =
-    Number(growthSlider.value)/100;
-
-  document.getElementById("growthText").textContent =
-    growthSlider.value+"%";
-
-});
-
-speedSlider.addEventListener("input",()=>{
-
-  rotationSpeed =
-    Number(speedSlider.value)/1000;
-
-});
-
-// RESET
-
-document.getElementById("reset").addEventListener(
-  "click",()=>{
-
-    growthSlider.value = 100;
-    speedSlider.value = 20;
-
-    targetGrowth = 1;
-    rotationSpeed = 0.002;
-
-    document.getElementById("growthText").textContent =
-      "100%";
-
-  }
-);
-
-// SURPRISE MESSAGE
-
-document.getElementById("surpriseButton")
-.addEventListener("click",()=>{
-
-  const message = document.getElementById("surprise");
-
-  message.style.display =
-    message.style.display === "block"
-    ? "none"
-    : "block";
-
-});
-
-// TOUCH AND MOUSE ROTATION
-
-let dragging = false;
-let previousX = 0;
-let previousY = 0;
-
-renderer.domElement.addEventListener(
-  "pointerdown",event=>{
-
-    dragging = true;
-    previousX = event.clientX;
-    previousY = event.clientY;
-
-    renderer.domElement.setPointerCapture(
-      event.pointerId
-    );
-
-  }
-);
-
-renderer.domElement.addEventListener(
-  "pointermove",event=>{
-
-    if(!dragging) return;
-
-    const dx = event.clientX-previousX;
-    const dy = event.clientY-previousY;
-
-    garden.rotation.y += dx*0.008;
-    garden.rotation.x += dy*0.004;
-
-    garden.rotation.x = THREE.MathUtils.clamp(
-      garden.rotation.x,-0.5,0.5
-    );
-
-    previousX = event.clientX;
-    previousY = event.clientY;
-
-  }
-);
-
-renderer.domElement.addEventListener(
-  "pointerup",()=>{
-    dragging = false;
-  }
-);
-
-renderer.domElement.addEventListener(
-  "pointercancel",()=>{
-    dragging = false;
-  }
-);
-
-// RESPONSIVE SCREEN
-
-function resize() {
-
-  const width = container.clientWidth;
-  const height = container.clientHeight;
-
-  if(!width || !height) return;
-
-  renderer.setSize(width,height);
-
-  camera.aspect = width/height;
-  camera.updateProjectionMatrix();
-
-}
-
-const observer = new ResizeObserver(resize);
-
-observer.observe(container);
-resize();
-
-// ANIMATION
-
-const clock = new THREE.Clock();
-
-function animate() {
-
-  requestAnimationFrame(animate);
-
-  const elapsed = clock.getElapsedTime();
-
-  currentGrowth +=
-    (targetGrowth-currentGrowth)*0.035;
-
-  flowerGroups.forEach((group,i)=>{
-
-    const bloomDelay = i*0.07;
-
-    const bloom = THREE.MathUtils.clamp(
-      currentGrowth*1.5-bloomDelay,
-      0.001,1
-    );
-
-    const scale = flowers[i][2];
-
-    group.scale.setScalar(
-      scale*bloom
-    );
-
-    group.rotation.z =
-      Math.sin(elapsed*0.7+i)*0.025;
-
-  });
-
-  if(!dragging) {
-    garden.rotation.y += rotationSpeed;
-  }
-
-  dust.rotation.y += 0.0003;
-
-  renderer.render(scene,camera);
-
-}
-
-animate();
-
 </script>
 
 </body>
