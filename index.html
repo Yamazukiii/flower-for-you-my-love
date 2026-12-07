@@ -5,17 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101010">
-<title>A Flower For You 🌸</title>
+<title>A Garden For You 🌸</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body {
   margin: 0;
-  width: 100%;
   min-height: 100%;
+  width: 100%;
 }
 
 body {
@@ -49,19 +47,17 @@ body {
   color: #aaa;
 }
 
-.running {
-  color: #aaff80;
-}
+.running { color: #aaff80; }
 
 .workspace {
   display: grid;
-  grid-template-columns: 120px minmax(0,1fr) 120px;
+  grid-template-columns: 110px minmax(0,1fr) 110px;
   min-height: 540px;
 }
 
 .panel {
   background: #292929;
-  padding: 17px 11px;
+  padding: 17px 10px;
   font-family: monospace;
   font-size: 10px;
 }
@@ -79,7 +75,6 @@ body {
   font-size: 12px;
   font-weight: normal;
   margin-bottom: 23px;
-  overflow-wrap: anywhere;
 }
 
 .viewport {
@@ -113,7 +108,6 @@ body {
   pointer-events: none;
   font: 10px monospace;
   letter-spacing: 3px;
-  color: #eee;
 }
 
 .caption small {
@@ -121,7 +115,6 @@ body {
   color: #888;
   margin-top: 8px;
   font-size: 8px;
-  letter-spacing: 2px;
 }
 
 .controls {
@@ -143,23 +136,42 @@ body {
   display: block;
   width: 100%;
   margin-top: 12px;
-  accent-color: #b9e4c4;
-  cursor: pointer;
+  accent-color: #d6a9d4;
 }
 
 button {
   min-height: 42px;
   padding: 9px 15px;
-  background: #303a33;
-  color: #d8ffe2;
-  border: 1px solid #68836f;
+  background: #38303e;
+  color: #f5d9f1;
+  border: 1px solid #8a6686;
   border-radius: 5px;
   cursor: pointer;
   font-family: monospace;
 }
 
-button:active {
-  background: #425a48;
+.message {
+  text-align: center;
+  padding: 18px;
+  background: #191419;
+}
+
+.message p {
+  color: #f0cde5;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.message button {
+  margin-top: 8px;
+}
+
+#surprise {
+  display: none;
+  color: #ffd5ec;
+  line-height: 1.8;
+  font-family: Georgia, serif;
 }
 
 .bottom {
@@ -169,36 +181,11 @@ button:active {
   font: 10px monospace;
 }
 
-/* TABLETS */
-
-@media (min-width: 601px) and (max-width: 850px) {
-  .workspace {
-    grid-template-columns: 90px minmax(0,1fr) 90px;
-  }
-
-  .viewport {
-    min-height: 600px;
-  }
-
-  .panel {
-    padding: 14px 8px;
-  }
-}
-
-/* MOBILE PHONES */
-
-@media (max-width: 600px) {
-  body {
-    padding: 5px;
-    display: block;
-  }
-
-  .studio {
-    margin: 0 auto;
-  }
+@media(max-width:600px) {
+  body { padding: 5px; }
 
   .workspace {
-    grid-template-columns: minmax(0,1fr);
+    grid-template-columns: 1fr;
     min-height: auto;
   }
 
@@ -210,9 +197,7 @@ button:active {
     padding: 11px 5px;
   }
 
-  .panel label {
-    display: none;
-  }
+  .panel label { display: none; }
 
   .panel strong {
     margin: 0;
@@ -221,9 +206,9 @@ button:active {
   }
 
   .viewport {
-    min-height: 60vh;
-    min-height: 60dvh;
-    height: 470px;
+    min-height: 470px;
+    height: 60vh;
+    height: 60dvh;
   }
 
   .controls {
@@ -232,16 +217,15 @@ button:active {
     padding: 16px;
   }
 
-  .controls button {
-    width: 100%;
-  }
+  .controls button { width: 100%; }
 
-  .topbar {
-    font-size: 9px;
-  }
+  .topbar { font-size: 9px; }
+  .bottom { font-size: 8px; }
+}
 
-  .bottom {
-    font-size: 8px;
+@media(min-width:601px) and (max-width:850px) {
+  .workspace {
+    grid-template-columns: 90px minmax(0,1fr) 90px;
   }
 }
 </style>
@@ -253,53 +237,42 @@ button:active {
 
   <div class="topbar">
     <span>● ● ●</span>
-    <span>particle_flower — 3D preview</span>
+    <span>particle_garden — preview</span>
     <span class="running">● RUNNING</span>
   </div>
 
   <div class="workspace">
 
     <div class="panel">
-      <label>FLOWER</label>
-      <strong>Carnation</strong>
-
+      <label>FLOWERS</label>
+      <strong>7 BLOOMS</strong>
+      <label>STYLE</label>
+      <strong>BOTANICAL</strong>
+      <label>COLORS</label>
+      <strong>PASTEL</strong>
       <label>RENDER</label>
-      <strong>Particles</strong>
-
-      <label>LAYERS</label>
-      <strong>8</strong>
-
-      <label>COLOR</label>
-      <strong>Ivory</strong>
-
+      <strong>PARTICLES</strong>
       <label>DEPTH</label>
       <strong>3D</strong>
     </div>
 
     <div class="viewport">
-
       <div id="scene"></div>
-
       <div class="caption">
-        PARTICLE BOTANICAL
-        <small>DRAG TO ROTATE</small>
+        A GARDEN FOR YOU
+        <small>SEVEN LITTLE FLOWERS</small>
       </div>
-
     </div>
 
     <div class="panel">
       <label>PARTICLES</label>
-      <strong id="count">Loading...</strong>
-
+      <strong id="count">LOADING</strong>
       <label>ENGINE</label>
       <strong>THREE.JS</strong>
-
       <label>GROWTH</label>
       <strong id="growthText">100%</strong>
-
-      <label>ROTATION</label>
-      <strong>ACTIVE</strong>
-
+      <label>FLOWERS</label>
+      <strong>7</strong>
       <label>MODE</label>
       <strong>3D</strong>
     </div>
@@ -320,12 +293,28 @@ button:active {
         min="0" max="100" value="20">
     </div>
 
-    <button id="reset">RESET FLOWER</button>
+    <button id="reset">RESET GARDEN</button>
 
   </div>
 
+  <div class="message">
+    <p>
+      A little garden, made just for you. 🌸
+    </p>
+
+    <button id="surpriseButton">
+      OPEN YOUR SURPRISE 💌
+    </button>
+
+    <div id="surprise">
+      Every flower is different,<br>
+      but every single one is beautiful.<br><br>
+      Just like you. 💗
+    </div>
+  </div>
+
   <div class="bottom">
-    PROCEDURAL FLOWER GENERATION • DIGITAL BOTANICAL STUDIO
+    PROCEDURAL BOTANICAL ART • MADE WITH LOVE
   </div>
 
 </div>
@@ -339,6 +328,7 @@ button:active {
 </script>
 
 <script type="module">
+
 import * as THREE from "three";
 
 // SCENE
@@ -352,20 +342,21 @@ const camera = new THREE.PerspectiveCamera(
   45, 1, 0.1, 100
 );
 
-camera.position.set(0, 0, 10);
+camera.position.set(0, 0, 11);
 
 const renderer = new THREE.WebGLRenderer({
-  antialias: true,
-  alpha: false
+  antialias: true
 });
 
 renderer.setPixelRatio(
   Math.min(window.devicePixelRatio || 1, 1.5)
 );
 
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
 container.appendChild(renderer.domElement);
 
-// LIGHTS
+// LIGHTING
 
 scene.add(
   new THREE.AmbientLight(0xffffff, 1.5)
@@ -378,91 +369,101 @@ const light = new THREE.PointLight(
 light.position.set(3, 4, 6);
 scene.add(light);
 
-// FLOWER GROUPS
+// GARDEN GROUP
 
-const plant = new THREE.Group();
-scene.add(plant);
+const garden = new THREE.Group();
+scene.add(garden);
 
-const petals = new THREE.Group();
-plant.add(petals);
+const flowerGroups = [];
 
 let particleCount = 0;
 
-// RANDOM GENERATOR
+// RANDOM
 
-function random(min, max) {
-  return min + Math.random() * (max - min);
+function random(min,max) {
+  return min + Math.random()*(max-min);
 }
+
+// FLOWER COLORS
+
+const flowerColors = [
+  0xfff2f0,
+  0xffc5d8,
+  0xe8d4ff,
+  0xffe7c2,
+  0xffffff,
+  0xf5b9db,
+  0xd9e8ff
+];
 
 // CREATE PARTICLE FLOWER
 
-function createFlower() {
+function createFlower(x,y,size,color) {
+
+  const group = new THREE.Group();
+
+  group.position.set(x,y,0);
+  group.scale.setScalar(0.001);
+
+  garden.add(group);
+  flowerGroups.push(group);
 
   const positions = [];
   const colors = [];
 
+  const baseColor = new THREE.Color(color);
+
   const layers = 8;
-  const petalsPerLayer = 32;
-  const particlesPerPetal = 110;
+  const petalsPerLayer = 24;
+  const particlesPerPetal = 45;
 
-  for (let layer = 0; layer < layers; layer++) {
+  for(let layer=0;layer<layers;layer++) {
 
-    const layerRadius = 0.08 + layer * 0.055;
+    const layerRadius = 0.07 + layer*0.045;
 
-    for (
-      let p = 0;
-      p < petalsPerLayer;
-      p++
-    ) {
+    for(let p=0;p<petalsPerLayer;p++) {
 
       const angle =
-        (p / petalsPerLayer) * Math.PI * 2 +
-        layer * 0.27;
+        p/petalsPerLayer*Math.PI*2 +
+        layer*0.27;
 
-      for (
-        let i = 0;
-        i < particlesPerPetal;
-        i++
-      ) {
+      for(let i=0;i<particlesPerPetal;i++) {
 
         const u = Math.random();
-        const v = random(-1, 1);
+        const v = random(-1,1);
 
-        const length = random(0.65, 1.0);
+        const width = 0.12*Math.sin(u*Math.PI);
+        const r = layerRadius + u*0.75;
 
-        const width =
-          0.13 * Math.sin(u * Math.PI);
-
-        const r = layerRadius + u * length;
+        const side = v*width;
 
         const ruffle =
-          Math.sin(u * 24 + angle * 5) * 0.045 +
-          Math.sin(u * 42) * 0.018;
+          Math.sin(u*24+angle*5)*0.045 +
+          Math.sin(u*42)*0.018;
 
-        const side = v * width;
+        const px =
+          Math.cos(angle)*r -
+          Math.sin(angle)*side;
 
-        const x =
-          Math.cos(angle) * r -
-          Math.sin(angle) * side;
+        const py =
+          Math.sin(angle)*r +
+          Math.cos(angle)*side;
 
-        const y =
-          Math.sin(angle) * r +
-          Math.cos(angle) * side;
-
-        const z =
-          0.13 * Math.sin(u * Math.PI) +
+        const pz =
+          0.14*Math.sin(u*Math.PI) +
           ruffle +
-          random(-0.035, 0.035);
+          random(-0.025,0.025);
 
-        positions.push(x, y, z);
+        positions.push(px,py,pz);
 
-        const brightness = random(0.78, 1);
+        const brightness = random(0.78,1.12);
 
         colors.push(
-          brightness,
-          brightness * 0.98,
-          brightness * 0.92
+          Math.min(1,baseColor.r*brightness),
+          Math.min(1,baseColor.g*brightness),
+          Math.min(1,baseColor.b*brightness)
         );
+
       }
     }
   }
@@ -471,83 +472,111 @@ function createFlower() {
 
   geometry.setAttribute(
     "position",
-    new THREE.Float32BufferAttribute(
-      positions, 3
-    )
+    new THREE.Float32BufferAttribute(positions,3)
   );
 
   geometry.setAttribute(
     "color",
-    new THREE.Float32BufferAttribute(
-      colors, 3
-    )
+    new THREE.Float32BufferAttribute(colors,3)
   );
 
   const material = new THREE.PointsMaterial({
-    size: 0.025,
+    size: 0.024,
     vertexColors: true,
     transparent: true,
     opacity: 0.95,
     sizeAttenuation: true
   });
 
-  const flowerPoints = new THREE.Points(
-    geometry,
-    material
+  const flower = new THREE.Points(
+    geometry,material
   );
 
-  flowerPoints.position.y = 2.1;
-  petals.add(flowerPoints);
+  flower.scale.setScalar(size);
 
-  particleCount = positions.length / 3;
+  group.add(flower);
+
+  // FLOWER CENTER
+
+  const centerGeometry = new THREE.SphereGeometry(
+    0.10,12,12
+  );
+
+  const centerMaterial = new THREE.MeshStandardMaterial({
+    color: 0xffe7a0,
+    emissive: 0x55401a,
+    roughness: 0.7
+  });
+
+  const center = new THREE.Mesh(
+    centerGeometry,centerMaterial
+  );
+
+  center.scale.setScalar(size);
+  group.add(center);
+
+  particleCount += positions.length/3;
 
   document.getElementById("count").textContent =
     particleCount.toLocaleString();
+
 }
 
 // CREATE STEM
 
-function createStem() {
+function createStem(x,topY) {
 
   const curve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, -3.5, 0),
-    new THREE.Vector3(-0.12, -2.4, 0),
-    new THREE.Vector3(0.10, -1.3, 0),
-    new THREE.Vector3(0, 0.15, 0)
+
+    new THREE.Vector3(0,-3.7,0),
+
+    new THREE.Vector3(
+      x*0.15,-2.5,0
+    ),
+
+    new THREE.Vector3(
+      x*0.65,-1.2,0
+    ),
+
+    new THREE.Vector3(x,topY,0)
+
   ]);
 
   const geometry = new THREE.TubeGeometry(
-    curve, 70, 0.035, 8, false
+    curve,60,0.025,8,false
   );
 
   const material = new THREE.MeshStandardMaterial({
-    color: 0x506c4d,
+    color: 0x58774f,
     roughness: 0.8
   });
 
-  plant.add(
-    new THREE.Mesh(geometry, material)
+  garden.add(
+    new THREE.Mesh(geometry,material)
   );
+
 }
 
 // CREATE LEAVES
 
-function createLeaf(x, y, rotation) {
+function createLeaf(x,y,angle,size) {
 
   const shape = new THREE.Shape();
 
-  shape.moveTo(0, 0);
+  shape.moveTo(0,0);
 
   shape.quadraticCurveTo(
-    0.5, 0.65, 1.1, 0.1
+    size*0.5,size*0.7,
+    size,0.1
   );
 
   shape.quadraticCurveTo(
-    0.55, -0.1, 0, 0
+    size*0.5,-size*0.15,
+    0,0
   );
 
   const geometry = new THREE.ShapeGeometry(
-    shape, 16
+    shape,16
   );
 
   const material = new THREE.MeshStandardMaterial({
@@ -557,38 +586,85 @@ function createLeaf(x, y, rotation) {
   });
 
   const leaf = new THREE.Mesh(
-    geometry, material
+    geometry,material
   );
 
-  leaf.position.set(x, y, 0.04);
-  leaf.rotation.z = rotation;
+  leaf.position.set(x,y,0.04);
+  leaf.rotation.z = angle;
 
-  plant.add(leaf);
+  garden.add(leaf);
+
+  // LEAF VEIN
+
+  const vein = new THREE.BufferGeometry();
+
+  vein.setFromPoints([
+    new THREE.Vector3(x,y,0.06),
+    new THREE.Vector3(
+      x+Math.cos(angle)*size,
+      y+Math.sin(angle)*size*0.15,
+      0.06
+    )
+  ]);
+
+  const veinLine = new THREE.Line(
+    vein,
+    new THREE.LineBasicMaterial({
+      color: 0xa2b995
+    })
+  );
+
+  garden.add(veinLine);
+
 }
 
-function createLeaves() {
-  createLeaf(-0.05, -2.4, 2.5);
-  createLeaf(0.05, -1.7, 0.5);
-  createLeaf(-0.08, -0.9, 2.7);
-  createLeaf(0.02, -0.3, 0.5);
-}
+// BUILD THE BOUQUET
 
-// BUILD FLOWER
+const flowers = [
 
-createStem();
-createLeaves();
-createFlower();
+  [-1.8,1.3,0.65],
+  [-1.2,2.0,0.80],
+  [-0.45,2.5,0.90],
+  [0.45,2.55,0.90],
+  [1.25,2.0,0.82],
+  [1.8,1.25,0.68],
+  [0,1.25,0.75]
+
+];
+
+flowers.forEach((f,i)=>{
+
+  const [x,y,size] = f;
+
+  createStem(x,y-0.2);
+
+  createFlower(
+    x,y,size,flowerColors[i]
+  );
+
+});
+
+// LEAVES
+
+createLeaf(-0.2,-2.7,2.7,0.95);
+createLeaf(0.2,-2.2,0.4,0.9);
+createLeaf(-0.1,-1.7,2.8,0.8);
+createLeaf(0.15,-1.1,0.5,0.8);
+createLeaf(-0.2,-0.6,2.7,0.7);
+createLeaf(0.3,-0.1,0.4,0.65);
+createLeaf(-0.7,-1.9,2.9,0.65);
+createLeaf(0.8,-1.8,0.3,0.7);
 
 // FLOATING PARTICLES
 
 const dustPositions = [];
 
-for (let i = 0; i < 250; i++) {
+for(let i=0;i<300;i++) {
 
   dustPositions.push(
-    random(-3, 3),
-    random(-3.8, 4),
-    random(-1, 1)
+    random(-4,4),
+    random(-4,4),
+    random(-1,1)
   );
 
 }
@@ -598,15 +674,15 @@ const dustGeometry = new THREE.BufferGeometry();
 dustGeometry.setAttribute(
   "position",
   new THREE.Float32BufferAttribute(
-    dustPositions, 3
+    dustPositions,3
   )
 );
 
 const dust = new THREE.Points(
   dustGeometry,
   new THREE.PointsMaterial({
-    color: 0xd6e6d6,
-    size: 0.012,
+    color: 0xe8d5e8,
+    size: 0.018,
     transparent: true,
     opacity: 0.5
   })
@@ -614,7 +690,7 @@ const dust = new THREE.Points(
 
 scene.add(dust);
 
-// GROWTH CONTROLS
+// CONTROLS
 
 const growthSlider =
   document.getElementById("growth");
@@ -624,30 +700,29 @@ const speedSlider =
 
 let targetGrowth = 1;
 let currentGrowth = 0;
-
 let rotationSpeed = 0.002;
 
-growthSlider.addEventListener("input", () => {
+growthSlider.addEventListener("input",()=>{
 
   targetGrowth =
-    Number(growthSlider.value) / 100;
+    Number(growthSlider.value)/100;
 
   document.getElementById("growthText").textContent =
-    growthSlider.value + "%";
+    growthSlider.value+"%";
 
 });
 
-speedSlider.addEventListener("input", () => {
+speedSlider.addEventListener("input",()=>{
 
   rotationSpeed =
-    Number(speedSlider.value) / 1000;
+    Number(speedSlider.value)/1000;
 
 });
 
 // RESET
 
 document.getElementById("reset").addEventListener(
-  "click", () => {
+  "click",()=>{
 
     growthSlider.value = 100;
     speedSlider.value = 20;
@@ -661,16 +736,32 @@ document.getElementById("reset").addEventListener(
   }
 );
 
+// SURPRISE MESSAGE
+
+document.getElementById("surpriseButton")
+.addEventListener("click",()=>{
+
+  const message = document.getElementById("surprise");
+
+  message.style.display =
+    message.style.display === "block"
+    ? "none"
+    : "block";
+
+});
+
 // TOUCH AND MOUSE ROTATION
 
 let dragging = false;
 let previousX = 0;
+let previousY = 0;
 
 renderer.domElement.addEventListener(
-  "pointerdown", event => {
+  "pointerdown",event=>{
 
     dragging = true;
     previousX = event.clientX;
+    previousY = event.clientY;
 
     renderer.domElement.setPointerCapture(
       event.pointerId
@@ -680,44 +771,50 @@ renderer.domElement.addEventListener(
 );
 
 renderer.domElement.addEventListener(
-  "pointermove", event => {
+  "pointermove",event=>{
 
-    if (!dragging) return;
+    if(!dragging) return;
 
-    const difference =
-      event.clientX - previousX;
+    const dx = event.clientX-previousX;
+    const dy = event.clientY-previousY;
 
-    plant.rotation.y += difference * 0.008;
+    garden.rotation.y += dx*0.008;
+    garden.rotation.x += dy*0.004;
+
+    garden.rotation.x = THREE.MathUtils.clamp(
+      garden.rotation.x,-0.5,0.5
+    );
 
     previousX = event.clientX;
+    previousY = event.clientY;
 
   }
 );
 
 renderer.domElement.addEventListener(
-  "pointerup", () => {
+  "pointerup",()=>{
     dragging = false;
   }
 );
 
 renderer.domElement.addEventListener(
-  "pointercancel", () => {
+  "pointercancel",()=>{
     dragging = false;
   }
 );
 
-// RESPONSIVE CANVAS
+// RESPONSIVE SCREEN
 
 function resize() {
 
   const width = container.clientWidth;
   const height = container.clientHeight;
 
-  if (!width || !height) return;
+  if(!width || !height) return;
 
-  renderer.setSize(width, height);
+  renderer.setSize(width,height);
 
-  camera.aspect = width / height;
+  camera.aspect = width/height;
   camera.updateProjectionMatrix();
 
 }
@@ -725,29 +822,48 @@ function resize() {
 const observer = new ResizeObserver(resize);
 
 observer.observe(container);
-
 resize();
 
 // ANIMATION
+
+const clock = new THREE.Clock();
 
 function animate() {
 
   requestAnimationFrame(animate);
 
+  const elapsed = clock.getElapsedTime();
+
   currentGrowth +=
-    (targetGrowth - currentGrowth) * 0.035;
+    (targetGrowth-currentGrowth)*0.035;
 
-  petals.scale.setScalar(
-    Math.max(0.001, currentGrowth)
-  );
+  flowerGroups.forEach((group,i)=>{
 
-  if (!dragging) {
-    plant.rotation.y += rotationSpeed;
+    const bloomDelay = i*0.07;
+
+    const bloom = THREE.MathUtils.clamp(
+      currentGrowth*1.5-bloomDelay,
+      0.001,1
+    );
+
+    const scale = flowers[i][2];
+
+    group.scale.setScalar(
+      scale*bloom
+    );
+
+    group.rotation.z =
+      Math.sin(elapsed*0.7+i)*0.025;
+
+  });
+
+  if(!dragging) {
+    garden.rotation.y += rotationSpeed;
   }
 
   dust.rotation.y += 0.0003;
 
-  renderer.render(scene, camera);
+  renderer.render(scene,camera);
 
 }
 
